@@ -1,0 +1,37 @@
+@import url("https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; }
+body { background: #F7F3EE; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #C4933F40; border-radius: 99px; }
+
+/* Base form elements */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select, textarea {
+  @apply w-full rounded-xl border border-crema bg-white px-3 py-2.5 text-sm text-espresso outline-none transition focus:border-caramel focus:ring-2 focus:ring-caramel/15;
+}
+
+/* Sidebar nav active glow */
+.nav-active {
+  background: linear-gradient(135deg, #C4933F, #8A5230);
+  box-shadow: 0 4px 12px rgba(196,147,63,0.35);
+}
+
+@layer utilities {
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium; }
+  .badge-green { @apply badge bg-sage/12 text-sage; }
+  .badge-amber { @apply badge bg-amber-50 text-amber-700; }
+  .badge-red   { @apply badge bg-red-50 text-red-600; }
+  .badge-gray  { @apply badge bg-espresso/8 text-muted; }
+  .badge-blue  { @apply badge bg-blue-50 text-blue-700; }
+  .card { @apply rounded-2xl bg-white shadow-card; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-caramel px-4 py-2.5 text-sm font-medium text-white transition hover:bg-roast active:scale-95 disabled:opacity-50; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-crema bg-white px-4 py-2.5 text-sm font-medium text-espresso transition hover:bg-sand active:scale-95; }
+  .btn-ghost { @apply inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-muted transition hover:bg-sand hover:text-espresso; }
+}
