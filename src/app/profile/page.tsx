@@ -57,7 +57,7 @@ export default function ProfilePage() {
       <div className="mx-auto max-w-lg space-y-5 animate-slide-up">
         {/* Avatar card */}
         <div className="card flex items-center gap-5 p-6">
-          <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-caramel/15 text-3xl font-bold text-caramel">
+          <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-caramel/20 text-3xl font-bold text-caramel">
             {initials || <User size={32} />}
           </div>
           <div>

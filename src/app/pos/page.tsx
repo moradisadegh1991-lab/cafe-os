@@ -189,7 +189,7 @@ export default function PosPage() {
           </div>
 
           {done && (
-            <div className="mt-3 rounded-xl bg-sage/12 px-4 py-2.5 text-center text-sm font-medium text-sage animate-slide-up">
+            <div className="mt-3 rounded-xl bg-sage/10 px-4 py-2.5 text-center text-sm font-medium text-sage animate-slide-up">
               {done}
             </div>
           )}

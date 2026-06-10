@@ -25,7 +25,7 @@ async function adminApi(body: any) {
 function Avatar({ name }: { name: string }) {
   const initials = name.trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   return (
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-caramel/15 text-sm font-bold text-caramel">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-caramel/20 text-sm font-bold text-caramel">
       {initials || "؟"}
     </div>
   );

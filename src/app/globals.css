@@ -14,7 +14,7 @@ body { background: #F7F3EE; }
 /* Base form elements */
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 select, textarea {
-  @apply w-full rounded-xl border border-crema bg-white px-3 py-2.5 text-sm text-espresso outline-none transition focus:border-caramel focus:ring-2 focus:ring-caramel/15;
+  @apply w-full rounded-xl border border-crema bg-white px-3 py-2.5 text-sm text-espresso outline-none transition focus:border-caramel focus:ring-2 focus:ring-caramel/20;
 }
 
 /* Sidebar nav active glow */
@@ -25,10 +25,10 @@ select, textarea {
 
 @layer utilities {
   .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium; }
-  .badge-green { @apply badge bg-sage/12 text-sage; }
+  .badge-green { @apply badge bg-sage/10 text-sage; }
   .badge-amber { @apply badge bg-amber-50 text-amber-700; }
   .badge-red   { @apply badge bg-red-50 text-red-600; }
-  .badge-gray  { @apply badge bg-espresso/8 text-muted; }
+  .badge-gray  { @apply badge bg-espresso/10 text-muted; }
   .badge-blue  { @apply badge bg-blue-50 text-blue-700; }
   .card { @apply rounded-2xl bg-white shadow-card; }
   .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-caramel px-4 py-2.5 text-sm font-medium text-white transition hover:bg-roast active:scale-95 disabled:opacity-50; }

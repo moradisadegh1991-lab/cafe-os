@@ -87,7 +87,7 @@ export default function PublicMenu() {
       backgroundImage: "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(196,147,63,0.18), transparent)",
     }}>
       {/* ---------- Header ---------- */}
-      <header className="sticky top-0 z-20 border-b border-white/8 bg-[#120800]/90 backdrop-blur-lg">
+      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#120800]/90 backdrop-blur-lg">
         <div className="mx-auto max-w-2xl px-5 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
@@ -97,7 +97,7 @@ export default function PublicMenu() {
                 <div className="text-[10px] tracking-widest text-white/35 uppercase">Menu · القائمة · منو</div>
               </div>
             </div>
-            <div className="flex gap-1 rounded-full bg-white/8 p-1 text-[11px]">
+            <div className="flex gap-1 rounded-full bg-white/10 p-1 text-[11px]">
               {locales.map((l) => (
                 <button key={l} onClick={() => setLocale(l)}
                   className={`rounded-full px-2.5 py-1 transition ${
@@ -144,7 +144,7 @@ export default function PublicMenu() {
               <div className="space-y-3">
                 {group.map((m) => (
                   <div key={m.id}
-                    className="group flex items-center gap-4 rounded-2xl border border-white/6 bg-white/[0.04] p-4 transition hover:border-[#C4933F]/30 hover:bg-white/[0.06]">
+                    className="group flex items-center gap-4 rounded-2xl border border-white/5 bg-white/[0.04] p-4 transition hover:border-[#C4933F]/30 hover:bg-white/[0.06]">
                     <div className="min-w-0 flex-1">
                       <div className="font-semibold leading-snug">{localized(m, "name", locale)}</div>
                       {localized(m, "desc", locale) && (
@@ -183,7 +183,7 @@ export default function PublicMenu() {
           onClick={() => setCartOpen(false)}>
           <div onClick={(e) => e.stopPropagation()}
             className="w-full max-w-2xl rounded-t-3xl bg-[#1C0F05] p-6 pb-8 shadow-2xl animate-slide-up max-h-[85vh] overflow-auto">
-            <div className="mx-auto mb-5 h-1 w-10 rounded-full bg-white/15" />
+            <div className="mx-auto mb-5 h-1 w-10 rounded-full bg-white/20" />
 
             {placed ? (
               <div className="flex flex-col items-center gap-4 py-10 text-center">
@@ -201,7 +201,7 @@ export default function PublicMenu() {
               <>
                 <div className="mb-4 flex items-center justify-between">
                   <h3 className="text-lg font-bold text-white">{t("your_order")}</h3>
-                  <button onClick={() => setCartOpen(false)} className="rounded-full bg-white/8 p-2 text-white/50">
+                  <button onClick={() => setCartOpen(false)} className="rounded-full bg-white/10 p-2 text-white/50">
                     <X size={16} />
                   </button>
                 </div>
@@ -217,7 +217,7 @@ export default function PublicMenu() {
                       </div>
                       <div className="flex items-center gap-2">
                         <button onClick={() => setQty(l.item.id, l.qty - 1)}
-                          className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/8 text-white/60">
+                          className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10 text-white/60">
                           <Minus size={13} />
                         </button>
                         <span className="w-5 text-center text-sm font-bold text-white">{l.qty}</span>
@@ -262,7 +262,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   return (
     <button onClick={onClick}
       className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
-        active ? "bg-[#C4933F] text-[#120800]" : "bg-white/6 text-white/50 hover:text-white"}`}>
+        active ? "bg-[#C4933F] text-[#120800]" : "bg-white/5 text-white/50 hover:text-white"}`}>
       {children}
     </button>
   );

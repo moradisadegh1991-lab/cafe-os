@@ -81,7 +81,7 @@ export default function OrdersPage() {
               {open.map((o) => (
                 <div key={o.id} className="card flex flex-col p-4 ring-1 ring-caramel/20">
                   <div className="mb-3 flex items-center gap-2">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-caramel/15 text-sm font-bold text-caramel">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-caramel/20 text-sm font-bold text-caramel">
                       {o.table_label || "—"}
                     </span>
                     <div className="flex-1">

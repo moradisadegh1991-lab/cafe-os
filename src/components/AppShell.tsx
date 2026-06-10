@@ -91,7 +91,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             return (
               <Link key={key} href={href}
                 className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
-                  active ? "nav-active text-white" : "text-crema/60 hover:bg-white/8 hover:text-white"
+                  active ? "nav-active text-white" : "text-crema/60 hover:bg-white/10 hover:text-white"
                 }`}>
                 <Icon size={16} className={active ? "text-white" : "text-crema/50 group-hover:text-white"} />
                 {t(key)}
@@ -107,7 +107,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* User card */}
-        <div className="mx-3 mb-4 rounded-xl bg-white/6 p-3">
+        <div className="mx-3 mb-4 rounded-xl bg-white/5 p-3">
           <div className="flex items-center gap-2.5">
             <Avatar name={profile.full_name} />
             <div className="min-w-0 flex-1">
@@ -116,7 +116,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
           <button onClick={signOut}
-            className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-white/8 px-3 py-1.5 text-xs text-crema/60 transition hover:bg-white/15 hover:text-white">
+            className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs text-crema/60 transition hover:bg-white/20 hover:text-white">
             <LogOut size={12} />{t("logout")}
           </button>
         </div>
