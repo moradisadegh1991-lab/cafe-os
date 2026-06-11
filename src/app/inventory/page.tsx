@@ -36,9 +36,23 @@ export default function InventoryPage() {
 
   const save = async () => {
     if (!edit) return;
-    const p = { ...edit, cafe_id: CAFE_ID };
-    if (edit.id) await supabase.from("inventory_items").update(p).eq("id", edit.id);
-    else await supabase.from("inventory_items").insert(p);
+    const num = (v: any) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+    if (!edit.name_fa?.trim()) { alert(locale === "fa" ? "نام فارسی الزامی است" : "Name required"); return; }
+    const p = {
+      cafe_id: CAFE_ID,
+      name_fa: edit.name_fa?.trim() ?? "",
+      name_en: edit.name_en?.trim() ?? "",
+      name_ar: edit.name_ar?.trim() ?? "",
+      unit: edit.unit?.trim() || "pcs",
+      qty_on_hand: num(edit.qty_on_hand),
+      cost_per_unit: num(edit.cost_per_unit),
+      reorder_level: num(edit.reorder_level),
+      barcode: edit.barcode || null,
+    };
+    const { error } = edit.id
+      ? await supabase.from("inventory_items").update(p).eq("id", edit.id)
+      : await supabase.from("inventory_items").insert(p);
+    if (error) { alert(error.message); return; }
     setEdit(null); load();
   };
   const restock = async (item: InventoryItem) => {
@@ -160,9 +174,9 @@ export default function InventoryPage() {
           </div>
           <div className="mt-3 grid grid-cols-2 gap-3">
             <F label={t("unit")}><input value={edit.unit ?? ""} onChange={(e) => setEdit({ ...edit, unit: e.target.value })} /></F>
-            <F label={t("on_hand")}><input type="number" value={edit.qty_on_hand ?? 0} onChange={(e) => setEdit({ ...edit, qty_on_hand: Number(e.target.value) })} /></F>
-            <F label={t("cost_price")}><input type="number" value={edit.cost_per_unit ?? 0} onChange={(e) => setEdit({ ...edit, cost_per_unit: Number(e.target.value) })} /></F>
-            <F label={t("reorder")}><input type="number" value={edit.reorder_level ?? 0} onChange={(e) => setEdit({ ...edit, reorder_level: Number(e.target.value) })} /></F>
+            <F label={t("on_hand")}><input type="number" step="any" inputMode="decimal" value={edit.qty_on_hand ?? ""} onChange={(e) => setEdit({ ...edit, qty_on_hand: e.target.value === "" ? (undefined as any) : Number(e.target.value) })} /></F>
+            <F label={t("cost_price")}><input type="number" step="any" inputMode="decimal" value={edit.cost_per_unit ?? ""} onChange={(e) => setEdit({ ...edit, cost_per_unit: e.target.value === "" ? (undefined as any) : Number(e.target.value) })} /></F>
+            <F label={t("reorder")}><input type="number" step="any" inputMode="decimal" value={edit.reorder_level ?? ""} onChange={(e) => setEdit({ ...edit, reorder_level: e.target.value === "" ? (undefined as any) : Number(e.target.value) })} /></F>
             <F label={t("barcode")} col={2}>
               <div className="flex gap-2">
                 <input dir="ltr" value={edit.barcode ?? ""} onChange={(e) => setEdit({ ...edit, barcode: e.target.value || null })} />

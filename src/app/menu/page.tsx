@@ -34,10 +34,10 @@ export default function MenuPage() {
   const load = async () => {
     const [{ data: c }, { data: m }] = await Promise.all([
       supabase.from("categories").select("*").eq("cafe_id", CAFE_ID).order("sort_order"),
-      supabase.from("menu_items").select("*").eq("cafe_id", CAFE_ID).order("sort_order"),
+      supabase.from("menu_items").select("*, recipes(id)").eq("cafe_id", CAFE_ID).order("sort_order"),
     ]);
     setCats((c ?? []) as Category[]);
-    setItems((m ?? []) as MenuItem[]);
+    setItems((m ?? []).map((x: any) => ({ ...x, ingredient_count: x.recipes?.length ?? 0 })) as any[]);
     setLoading(false);
   };
   useEffect(() => { load(); }, []);
@@ -106,7 +106,16 @@ export default function MenuPage() {
                     <tbody>
                       {group.map((m) => (
                         <tr key={m.id} className="border-b border-crema/60 last:border-0 hover:bg-sand/30 transition-colors">
-                          <td className="px-4 py-3 font-medium text-espresso">{localized(m, "name", locale)}</td>
+                          <td className="px-4 py-3 font-medium text-espresso">
+                            <div className="flex items-center gap-2">
+                              {localized(m, "name", locale)}
+                              {(m as any).ingredient_count === 0 && (
+                                <span className="badge badge-red" title={locale === "fa" ? "بدون ماده اولیه — در منو و صندوق نمایش داده نمی‌شود" : "No ingredients — hidden from menu & POS"}>
+                                  ⚠ {locale === "fa" ? "بدون مواد" : "no recipe"}
+                                </span>
+                              )}
+                            </div>
+                          </td>
                           <td className="px-4 py-3">
                             {m.price != null
                               ? <span className="font-semibold text-caramel">{money(m.price, locale)} <span className="text-xs text-muted font-normal">{t("currency")}</span></span>

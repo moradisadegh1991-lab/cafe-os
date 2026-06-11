@@ -23,9 +23,10 @@ export default function PosPage() {
 
   useEffect(() => {
     (async () => {
-      const { data } = await supabase.from("menu_items").select("*, categories(kind)")
+      const { data } = await supabase.from("menu_items").select("*, categories(kind), recipes(id)")
         .eq("cafe_id", CAFE_ID).eq("is_active", true).order("sort_order");
-      setItems((data ?? []) as any[]);
+      // only sellable items (those with at least one ingredient)
+      setItems(((data ?? []).filter((m: any) => (m.recipes?.length ?? 0) > 0)) as any[]);
     })();
   }, []);
 

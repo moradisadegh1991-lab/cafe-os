@@ -33,12 +33,14 @@ export default function PublicMenu() {
       const [{ data: cf }, { data: c }, { data: m }] = await Promise.all([
         supabase.from("cafes").select("name").eq("id", cafeId).maybeSingle(),
         supabase.from("categories").select("*").eq("cafe_id", cafeId).eq("is_visible", true).order("sort_order"),
-        supabase.from("menu_items").select("*").eq("cafe_id", cafeId)
+        supabase.from("menu_items").select("*, recipes(id)").eq("cafe_id", cafeId)
           .eq("is_active", true).eq("is_visible", true).order("sort_order"),
       ]);
       setCafe(cf ?? null);
       setCats((c ?? []) as Category[]);
-      setItems((m ?? []) as MenuItem[]);
+      // only items that have at least one ingredient (recipe) are shown
+      const withRecipe = (m ?? []).filter((x: any) => (x.recipes?.length ?? 0) > 0);
+      setItems(withRecipe as MenuItem[]);
       setLoading(false);
     })();
   }, [cafeId]);
